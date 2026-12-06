@@ -3,7 +3,7 @@
   <a href="https://zeroshot.now">
     <img src="https://zeroshot.now/logo-512.png" alt="Zero Shot" width="88" height="88" />
   </a>
-  <h1>Zero Shot MCP Server (`now.zeroshot/mcp`)</h1>
+  <h1>Zero Shot MCP Server (<code>now.zeroshot/mcp</code>)</h1>
   <p>
     <a href="https://zeroshot.now"><img src="https://api.zeroshot.now/badge/lenses.svg" alt="Zero Shot 996 Lenses" /></a>
     <a href="https://zeroshot.now/demo"><img src="https://img.shields.io/badge/Try_Live_Demo-zeroshot.now-00e5ff?style=flat&labelColor=0b0f17" alt="Try Live Demo" /></a>
