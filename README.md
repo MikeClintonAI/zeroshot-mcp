@@ -70,19 +70,83 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 }
 ```
 
-### Cline
+### T3 Code
 
-Add to your Cline MCP settings (`cline_mcp_settings.json`):
+In **T3 Code**, open **Settings → MCP → Add Remote Streamable HTTP** and enter:
+
+```text
+https://api.zeroshot.now/mcp
+```
+
+No local runtime or auth token is needed to use all 6 free tools immediately.
+
+### Cline (1-Click Auto-Install via `llms-install.md`)
+
+Cline supports 1-click automated installation using [`llms-install.md`](./llms-install.md) — point Cline at this repository or paste:
+
+```text
+Install the Zero Shot MCP server following https://raw.githubusercontent.com/MikeClintonAI/zeroshot-mcp/main/llms-install.md
+```
+
+Or add manually to `cline_mcp_settings.json`:
 
 ```json
 {
   "mcpServers": {
     "zeroshot": {
       "type": "streamableHttp",
-      "url": "https://api.zeroshot.now/mcp"
+      "url": "https://api.zeroshot.now/mcp",
+      "disabled": false,
+      "autoApprove": [
+        "audit_draft",
+        "verify_fidelity",
+        "list_lenses",
+        "search_lenses",
+        "suggest_lenses",
+        "optimize_prompt"
+      ]
     }
   }
 }
+```
+
+### Goose (Official MCP Registry `now.zeroshot/mcp`)
+
+Zero Shot is published in the Official MCP Registry as **`now.zeroshot/mcp`**:
+
+```bash
+# Interactive setup: choose "Add Extension" -> "Remote Extension (Streamable HTTP)"
+# Name: zeroshot | URI: https://api.zeroshot.now/mcp
+goose configure
+```
+
+Or add directly under `extensions:` in `~/.config/goose/config.yaml`:
+
+```yaml
+extensions:
+  zeroshot:
+    enabled: true
+    type: streamable_http
+    name: Zero Shot
+    uri: https://api.zeroshot.now/mcp
+```
+
+> Want pre-built Anti-AI-Slop recipes for Goose? See [`MikeClintonAI/zeroshot-openclaw-skill`](https://github.com/MikeClintonAI/zeroshot-openclaw-skill).
+
+### Herdr (Native Split-Pane Plugin)
+
+Install the native **[Herdr](https://github.com/herdrdev/herdr)** plugin ([`MikeClintonAI/herdr-zeroshot`](https://github.com/MikeClintonAI/herdr-zeroshot)) for a live draft-auditing split pane, prompt pre-flight optimization, and 1-key clipboard polishing:
+
+```bash
+herdr plugin install MikeClintonAI/herdr-zeroshot
+```
+
+### Omarchy (Arch Linux + Hyprland + Wayland)
+
+Install the native **[Omarchy](https://omarchy.org)** integration ([`MikeClintonAI/omarchy-zeroshot`](https://github.com/MikeClintonAI/omarchy-zeroshot)) for non-focus-stealing Hyprland HUD/Spotlight window rules, `.desktop` launcher, and Wayland `wl-paste`/`wl-copy` instant clipboard pipes (`Alt+Shift+Z`, `Alt+T`, `Alt+U`):
+
+```bash
+git clone https://github.com/MikeClintonAI/omarchy-zeroshot.git && ./omarchy-zeroshot/bin/omarchy-install-zeroshot
 ```
 
 ### Zed
@@ -173,7 +237,10 @@ curl -fsSL -X POST https://api.zeroshot.now/suggest-lenses \
 - **OpenAPI 3.1 Spec:** [https://zeroshot.now/openapi.json](https://zeroshot.now/openapi.json)
 - **Agent Skills Discovery Index:** [https://zeroshot.now/.well-known/agent-skills/index.json](https://zeroshot.now/.well-known/agent-skills/index.json)
 - **LLM Summary (`llms.txt`):** [https://zeroshot.now/llms.txt](https://zeroshot.now/llms.txt)
+- **Cline Auto-Install Guide:** [`llms-install.md`](./llms-install.md)
 - **Claude Code & Cursor Plugin:** [MikeClintonAI/zeroshot-plugin](https://github.com/MikeClintonAI/zeroshot-plugin)
+- **Herdr Native Plugin:** [MikeClintonAI/herdr-zeroshot](https://github.com/MikeClintonAI/herdr-zeroshot)
+- **Omarchy / Hyprland Integration:** [MikeClintonAI/omarchy-zeroshot](https://github.com/MikeClintonAI/omarchy-zeroshot)
 - **12 Spec-Compliant Agent Skills (`SKILL.md`):** [MikeClintonAI/zeroshot-skills](https://github.com/MikeClintonAI/zeroshot-skills)
 
 ## License

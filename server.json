@@ -3,7 +3,7 @@
   "name": "now.zeroshot/mcp",
   "title": "Zero Shot — AI Writing Lenses & Fidelity Guard",
   "description": "996 tested AI writing lenses with draft audit, prompt pre-flight, and fidelity-verified rewrites.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "websiteUrl": "https://zeroshot.now",
   "repository": {
     "url": "https://github.com/MikeClintonAI/zeroshot-mcp",
