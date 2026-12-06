@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "now.zeroshot/mcp",
+  "title": "Zero Shot — AI Writing Lenses & Fidelity Guard",
+  "description": "996 tested AI writing lenses with draft audit, prompt pre-flight, and fidelity-verified rewrites.",
+  "version": "1.0.0",
+  "websiteUrl": "https://zeroshot.now",
+  "repository": {
+    "url": "https://github.com/MikeClintonAI/zeroshot-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://zeroshot.now/logo-192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    },
+    {
+      "src": "https://zeroshot.now/logo-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.zeroshot.now/mcp"
+    }
+  ]
+}

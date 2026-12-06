@@ -1,0 +1,58 @@
+name: MCP Endpoint Smoke Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Verify live Zero Shot MCP & discovery endpoints
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate server.json manifest
+        run: |
+          python3 - <<'PY'
+          import json
+          with open("server.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+          assert data["name"] == "now.zeroshot/mcp", f"unexpected name: {data.get('name')}"
+          assert len(data["description"]) <= 100, "description exceeds 100 chars"
+          remotes = data.get("remotes", [])
+          assert remotes and remotes[0]["type"] == "streamable-http"
+          assert remotes[0]["url"] == "https://api.zeroshot.now/mcp"
+          assert "packages" not in data, "remote-only server.json must not declare npm packages"
+          print("server.json validated OK:", data["name"], data["version"])
+          PY
+
+      - name: Verify live agent health endpoint
+        run: |
+          BODY="$(curl -fsSL https://api.zeroshot.now/v1/agent/health)"
+          echo "$BODY"
+          python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d.get("status")=="ok"; assert d["mcp"]["endpoint"]=="https://api.zeroshot.now/mcp"' "$BODY"
+
+      - name: Verify live well-known MCP server card
+        run: |
+          CARD="$(curl -fsSL https://zeroshot.now/.well-known/mcp/server-card.json)"
+          echo "$CARD"
+          python3 -c 'import json,sys; d=json.loads(sys.argv[1]); assert d.get("name")=="now.zeroshot/mcp"; assert any(r.get("url")=="https://api.zeroshot.now/mcp" for r in d.get("remotes",[]))' "$CARD"
+
+      - name: Verify live MCP tools/list response
+        run: |
+          RESP="$(curl -fsSL -X POST https://api.zeroshot.now/mcp \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json, text/event-stream" \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}')"
+          echo "$RESP" | head -c 1000
+          echo "$RESP" | grep -q '"transform_text"'
+          echo "$RESP" | grep -q '"search_lenses"'
+          echo "MCP tools/list OK"
